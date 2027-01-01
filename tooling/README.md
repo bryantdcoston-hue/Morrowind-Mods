@@ -1,6 +1,6 @@
 # Development tooling
 
-External dependencies: Git, Python 3, Cod3x 1.0, Lua Language Server 3.19.4 and LuaJIT 2.1.1795877850. Keep tool installations, upstream OpenMW sources and local data outside this repository. See the [pinned toolchain source and test record](../mods/identify-magic/docs/TOOLCHAIN.md).
+External dependencies: Git, Python 3, Cod3x 1.0, Lua Language Server 3.19.4 and LuaJIT 2.1.1767980792 (matches the OpenMW log; previous 2.1.1795877850 retained for comparison). Keep tool installations, upstream OpenMW sources and local data outside this repository. See the [pinned toolchain source and test record](../mods/identify-magic/docs/TOOLCHAIN.md).
 
 Run per-mod checks from the mod development root, for example:
 

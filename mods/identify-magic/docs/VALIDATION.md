@@ -2,7 +2,7 @@
 
 Target: OpenMW 0.52.0, Morrowind GOTY, NEMAS 5.2.
 Static Cod3x gate: PASS using the documented project-local annotation correction.
-Standalone Lua 5.4 and LuaJIT 2.1.1795877850 syntax and mock tests: PASS.
+Standalone Lua 5.4 and LuaJIT 2.1.1767980792 (matches the reported OpenMW LuaJIT revision), plus 2.1.1795877850 comparison, syntax and mock tests: PASS.
 In-game tests: PENDING.
 This is not a gameplay release.
 
@@ -66,7 +66,7 @@ player polling, activation, expiration, reload and missing-effect checks.
 Subsequent LuaJIT 2.1.1795877850 (Linux x64) syntax checks and the same standalone
 mock tests passed with JIT enabled and disabled. The Cod3x gate was also rerun
 successfully. See docs/TOOLCHAIN.md for pinned source and observed results.
-Neither standalone runtime is an OpenMW integration test.
+The version-matched LuaJIT 2.1.1767980792 build also passed all syntax/mock tests with JIT enabled and disabled, and Cod3x was rerun successfully. Standalone runtimes are not OpenMW integration tests.
 
 ## Reproduce the gate
 
@@ -87,7 +87,6 @@ Standalone tests are not OpenMW-facing scripts and are checked separately.
 
 ## Remaining validation
 
-- Compare the Windows OpenMW build's logged LuaJIT version with the local standalone test runtime.
 - OpenMW 0.52.0 clean test profile: registration, spell UI, casting, expiration,
   repeat casting and runtime error log. Then repeat against NEMAS 5.2.
 - Future spellmaking/enchanting integration and all actor inspection behavior
