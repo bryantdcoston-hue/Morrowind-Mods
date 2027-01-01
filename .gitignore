@@ -1,0 +1,20 @@
+# Local tools, dependency source trees, generated artifacts
+.tools/
+.tools-local/
+vendor/
+build/
+dist/
+__pycache__/
+*.pyc
+# Local game configurations/logs/save data
+openmw.cfg
+openmw.log
+settings.cfg
+modlist.txt
+loadorder.txt
+*.omwsave
+*.log
+# Secrets and editor local settings
+.env
+.env.*
+.vscode/
