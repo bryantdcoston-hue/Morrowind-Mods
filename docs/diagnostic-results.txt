@@ -75,3 +75,15 @@ Standalone syntax and mock tests (system Lua 5.4, not LuaJIT):
 PASS: registration fields, player polling, activation, expiration, reload, missing effect diagnostic
 SYNTAX PASS mod/scripts/identify_magic/load.lua
 SYNTAX PASS mod/scripts/identify_magic/player.lua
+
+## LuaJIT regression (2027-01-01)
+LuaJIT 2.1.1795877850 -- Copyright (C) 2005-2026 Mike Pall. https://luajit.org/
+Lua 5.1	LuaJIT 2.1.1795877850	20199	Linux	x64	true	SSE3	SSE4.1	BMI2	fold	cse	dce	fwd	dse	narrow	loop	abc	sink	fuse
+SYNTAX PASS load.lua
+SYNTAX PASS player.lua
+JIT enabled:
+PASS: registration fields, player polling, activation, expiration, reload, missing effect diagnostic
+JIT disabled:
+PASS: registration fields, player polling, activation, expiration, reload, missing effect diagnostic
+
+Cod3x rerun: invalid-context exit 1, valid-context exit 0, invalid-draft exit 1, valid-draft exit 0, project exit 0 (no warnings).
