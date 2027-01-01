@@ -5,13 +5,15 @@ local content = require('openmw.content')
 
 local EFFECT_ID = 'bdc_identify_magic'
 local SPELL_ID = 'bdc_identify_magic_spell'
-local PREFIX = '[Identify Magic 0.1.0] '
+local PREFIX = '[Identify Magic 0.1.1] '
 
 local function registerRecords()
     -- Inherit only the installed Telekinesis effect's visual/audio metadata and
     -- other defaults. A new ID keeps our effect distinct from Telekinesis.
     local template = assert(content.magicEffects.records['telekinesis'],
         PREFIX .. 'Missing Telekinesis template')
+    -- The mutable collection reads back a record, never a draft table.
+    ---@cast template openmw.core.MagicEffect
 
     content.magicEffects.records[EFFECT_ID] = {
         template = template,

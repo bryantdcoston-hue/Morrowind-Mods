@@ -1,0 +1,88 @@
+--- a/openmw/content.lua
++++ b/openmw/content.lua
+@@ -51,6 +51,67 @@
+ ---@class openmw.content.LockpickContent
+ local LockpickContent = {}
+ 
++-- Load-context record creation takes a table of input fields rather than a
++-- complete record. Record IDs come from keys; effect objects and indices
++-- are supplied by the engine.
++-- Source: OpenMW 0.52.0 magictypebindings.cpp (tableToMagicEffect,
++-- tableToSpell, tableToEnamStruct and tableToEffectList).
++
++---@class openmw.content.MagicEffectDraft
++---@field template? openmw.core.MagicEffect
++---@field icon? string
++---@field name? string
++---@field description? string
++---@field school? string
++---@field baseCost? number
++---@field color? openmw.util.Color
++---@field harmful? boolean
++---@field continuousVfx? boolean
++---@field hasDuration? boolean
++---@field hasMagnitude? boolean
++---@field hasAttribute? boolean
++---@field hasSkill? boolean
++---@field isAppliedOnce? boolean
++---@field casterLinked? boolean
++---@field nonRecastable? boolean
++---@field particle? string
++---@field castStatic? string
++---@field hitStatic? string
++---@field areaStatic? string
++---@field bolt? string
++---@field castSound? string
++---@field hitSound? string
++---@field areaSound? string
++---@field boltSound? string
++---@field onSelf? boolean
++---@field onTouch? boolean
++---@field onTarget? boolean
++---@field unreflectable? boolean
++---@field allowsSpellmaking? boolean
++---@field allowsEnchanting? boolean
++---@field negativeLight? boolean
++---@field speed? number
++
++---@class openmw.content.MagicEffectParamsDraft
++---@field id string
++---@field affectedSkill? string
++---@field affectedAttribute? string
++---@field range? openmw.core.SpellRange
++---@field area? number
++---@field magnitudeMin? number
++---@field magnitudeMax? number
++---@field duration? number
++
++---@class openmw.content.SpellDraft
++---@field template? openmw.core.Spell
++---@field name? string
++---@field type? openmw.core.SpellType
++---@field cost? number
++---@field alwaysSucceedFlag? boolean
++---@field starterSpellFlag? boolean
++---@field isAutocalc? boolean
++---@field effects? openmw.content.MagicEffectParamsDraft[]
++
+ ---@class openmw.content.MagicEffectContent
+ local MagicEffectContent = {}
+ 
+@@ -208,7 +269,7 @@
+ 
+ ---A mutable list of all openmw.core.MagicEffects.
+ ---content.magicEffects.records.MyMagicEffect = { template = content.magicEffects.records['summonscamp'], name = 'Summon Nothing' }
+----@type openmw.core.MagicEffect[]
++---@type table<string|integer, openmw.core.MagicEffect|openmw.content.MagicEffectDraft>
+ MagicEffectContent.records = nil
+ 
+ ---@type openmw.content.MiscContent
+@@ -263,7 +324,7 @@
+ 
+ ---A mutable list of all openmw.core.Spells.
+ ---content.spells.records.MySpell = { name = 'Enchantment?', type = content.spells.TYPE.Spell, cost = 1000, starterSpellFlag = true, isAutocalc = true, effects = { { id = 'FortifyAttribute', affectedAttribute = 'intelligence', duration = 5, magnitudeMin = 5, magnitudeMax = 10 } } }
+----@type openmw.core.Spell[]
++---@type table<string|integer, openmw.core.Spell|openmw.content.SpellDraft>
+ SpellContent.records = nil
+ 
+ ---@type openmw.content.StaticContent

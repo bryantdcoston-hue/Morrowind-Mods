@@ -1,9 +1,9 @@
 {
     "runtime.version": "LuaJIT",
     "workspace.library": [
-        "C:/Modding/Tools/Cod3x"
+        "C:/Modding/Tools/Cod3x-project"
     ],
-    "runtime.plugin": "C:/Modding/Tools/Cod3x/omw_context_plugin.lua",
+    "runtime.plugin": "C:/Modding/Tools/Cod3x-project/omw_context_plugin.lua",
     "language.fixIndent": false,
     "typeFormat.config": {
         "format_line": "false",

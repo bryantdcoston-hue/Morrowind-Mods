@@ -38,8 +38,11 @@ concepts to Dean; do not expand agreed scope without approval.
 2. Prove the context plugin is active: a temporary MENU script requiring
    openmw.types must produce a context diagnostic; changing to PLAYER must
    remove that diagnostic. Then remove the temporary probe.
-3. Run LuaLS on the source workspace with Cod3x and review its diagnostics;
-   verify ambiguous annotation claims against the tagged engine source.
+3. Run `python tooling/validate_cod3x.py --help` for the reproducible Cod3x
+   gate using LuaLS and review its evidence. The tool applies the documented
+   Cod3x 1.0 draft-record annotation correction to a temporary copy;
+   never alter or suppress the original diagnostics.
+   Verify ambiguous annotation claims against the tagged engine source.
    No unresolved errors or warnings in mod code before handing off a build.
 4. Run standalone tests (`luajit tests/smoke.lua` from repository root).
    If only another Lua runtime is available, record it and do not claim

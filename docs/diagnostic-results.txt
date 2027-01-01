@@ -1,0 +1,77 @@
+Identify Magic 0.1.1 — observed validation results
+LuaLS version:
+3.19.4
+
+=== invalid-context ===
+Initializing ...
+probe/context.lua:2:24 [Warning] Undefined global `__OMW_CONTEXT_ERROR_menu_cannot_require_openmw_types__`. (undefined-global)
+    local types = require 'openmw.types'
+                           ^^^^^^^^^^^^^
+>>>>>>>>>>>>>>>>>>>> 1/1 [Found 1 problems in 1 files]
+Diagnosis complete, 1 problems found
+
+=== valid-context ===
+Initializing ...
+>>>>>>>>>>>>>>>>>>>> 1/1
+Diagnosis completed, no problems found
+
+=== invalid-draft ===
+Initializing ...
+probe/draft.lua:3:61 [Warning] Cannot assign `string` to `boolean?`.
+- `string` cannot match `boolean?`
+- Type `string` cannot match `nil`
+- Type `string` cannot match `boolean` (assign-type-mismatch)
+    content.magicEffects.records['test_mgef'] = { name = 'Bad', hasDuration = 'not a boolean' }
+                                                                ^^^^^^^^^^^
+probe/draft.lua:4:69 [Warning] Cannot assign `string` to `(number|0|1|2)?`.
+- `string` cannot match `(number|0|1|2)?`
+- `string` cannot match any subtypes in `(number|0|1|2)?`
+- Type `string` cannot match `nil`
+- Type `string` cannot match `2`
+- Type `string` cannot match `1`
+- Type `string` cannot match `0`
+- Type `string` cannot match `number` (assign-type-mismatch)
+    content.spells.records['test_spell'] = { name = 'Bad', effects = {{ range = 'not a range' }} }
+                                                                        ^^^^^
+probe/draft.lua:4:67 [Warning] Missing required fields in type `openmw.content.MagicEffectParamsDraft`: `id`
+Missing required fields in type `openmw.core.MagicEffectWithParams`: `effect`, `id`, `area`, `magnitudeMin`, `magnitudeMax`, `duration`, `index` (missing-fields)
+    content.spells.records['test_spell'] = { name = 'Bad', effects = {{ range = 'not a range' }} }
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+probe/draft.lua:4:67 [Warning] Missing required fields in type `openmw.content.MagicEffectParamsDraft`: `id`
+Missing required fields in type `openmw.core.MagicEffectWithParams`: `effect`, `id`, `area`, `magnitudeMin`, `magnitudeMax`, `duration`, `index` (missing-fields)
+    content.spells.records['test_spell'] = { name = 'Bad', effects = {{ range = 'not a range' }} }
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+probe/draft.lua:3:61 [Warning] Cannot assign `string` to `boolean?`.
+- `string` cannot match `boolean?`
+- Type `string` cannot match `nil`
+- Type `string` cannot match `boolean` (assign-type-mismatch)
+    content.magicEffects.records['test_mgef'] = { name = 'Bad', hasDuration = 'not a boolean' }
+                                                                ^^^^^^^^^^^
+probe/draft.lua:4:69 [Warning] Cannot assign `string` to `(number|0|1|2)?`.
+- `string` cannot match `(number|0|1|2)?`
+- `string` cannot match any subtypes in `(number|0|1|2)?`
+- Type `string` cannot match `nil`
+- Type `string` cannot match `2`
+- Type `string` cannot match `1`
+- Type `string` cannot match `0`
+- Type `string` cannot match `number` (assign-type-mismatch)
+    content.spells.records['test_spell'] = { name = 'Bad', effects = {{ range = 'not a range' }} }
+                                                                        ^^^^^
+>>>>>>>>>>>>>>>>>>>> 1/1 [Found 3 problems in 1 files]
+Diagnosis complete, 3 problems found
+
+=== valid-draft ===
+Initializing ...
+>>>>>>>>>>>>>>>>>>>> 1/1
+Diagnosis completed, no problems found
+
+=== project ===
+Initializing ...
+>>>>>>>>>>========== 1/2
+>>>>>>>>>>>>>>>>>>>> 2/2
+Diagnosis completed, no problems found
+
+Standalone syntax and mock tests (system Lua 5.4, not LuaJIT):
+PASS: registration fields, player polling, activation, expiration, reload, missing effect diagnostic
+SYNTAX PASS mod/scripts/identify_magic/load.lua
+SYNTAX PASS mod/scripts/identify_magic/player.lua

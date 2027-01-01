@@ -1,7 +1,7 @@
-# Identify Magic — 0.1.0 (registration smoke test)
+# Identify Magic — 0.1.1 (registration smoke test)
 
 Target: Morrowind GOTY, OpenMW 0.52.0, NEMAS 5.2 / MO2.
-This is an unvalidated source checkpoint. Do not install before the Cod3x gate passes.
+This is a development smoke test, not a gameplay release. Cod3x diagnostics passed using the documented project annotation correction. In-game testing is still pending.
 
 ## Scope
 
@@ -55,11 +55,11 @@ you observed. Windows' default log directory is Documents\My Games\OpenMW;
 MO2 or a custom config may redirect it. Redact personal file paths if desired.
 
 Expected log lines (prefix may include additional OpenMW context):
-    [Identify Magic 0.1.0] Registered effect bdc_identify_magic and spell bdc_identify_magic_spell
-    [Identify Magic 0.1.0] Runtime records verified
-    [Identify Magic 0.1.0] Inactive (initial state)
-    [Identify Magic 0.1.0] Active (magnitude 30.0)
-    [Identify Magic 0.1.0] Inactive (effect ended)
+    [Identify Magic 0.1.1] Registered effect bdc_identify_magic and spell bdc_identify_magic_spell
+    [Identify Magic 0.1.1] Runtime records verified
+    [Identify Magic 0.1.1] Inactive (initial state)
+    [Identify Magic 0.1.1] Active (magnitude 30.0)
+    [Identify Magic 0.1.1] Inactive (effect ended)
 
 Do not remove the mod from a save you intend to retain. Dispose of the test save
 or return to the pre-install save if you disable the mod.

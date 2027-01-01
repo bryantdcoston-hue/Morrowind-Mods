@@ -1,9 +1,9 @@
-# Identify Magic — 0.1.0 (registration smoke test)
+# Identify Magic — 0.1.1 (registration smoke test)
 
 Target: Morrowind GOTY, OpenMW 0.52.0, NEMAS 5.2 / MO2.
 This is a development source checkpoint, not a gameplay release.
-The Cod3x gate is still blocked; do not install it yet.
-See docs/VALIDATION.md and AGENTS.md for the mandatory checks.
+The Cod3x gate passed with a documented project-local annotation correction.
+Use an isolated test save only. See docs/VALIDATION.md, AGENTS.md, and tooling/validate_cod3x.py for the checks.
 
 ## Scope
 
@@ -57,11 +57,11 @@ you observed. Windows' default log directory is Documents\My Games\OpenMW;
 MO2 or a custom config may redirect it. Redact personal file paths if desired.
 
 Expected log lines (prefix may include additional OpenMW context):
-    [Identify Magic 0.1.0] Registered effect bdc_identify_magic and spell bdc_identify_magic_spell
-    [Identify Magic 0.1.0] Runtime records verified
-    [Identify Magic 0.1.0] Inactive (initial state)
-    [Identify Magic 0.1.0] Active (magnitude 30.0)
-    [Identify Magic 0.1.0] Inactive (effect ended)
+    [Identify Magic 0.1.1] Registered effect bdc_identify_magic and spell bdc_identify_magic_spell
+    [Identify Magic 0.1.1] Runtime records verified
+    [Identify Magic 0.1.1] Inactive (initial state)
+    [Identify Magic 0.1.1] Active (magnitude 30.0)
+    [Identify Magic 0.1.1] Inactive (effect ended)
 
 Do not remove the mod from a save you intend to retain. Dispose of the test save
 or return to the pre-install save if you disable the mod.
@@ -81,3 +81,10 @@ The source is reviewed against the official version-specific API and tagged engi
 bindings. Local Lua syntax/logic tests use mocked engine APIs. Only the actual
 OpenMW runtime can establish that engine registration, normal spell UI, casting,
 and expiration behave as expected.
+
+## Recover the source repository
+
+The development ZIP includes a complete Git history bundle alongside the source
+snapshot. To recover version history, extract the ZIP, then use
+`git clone identify-magic.git.bundle identify-magic` in the extraction directory.
+The separate installation ZIP contains only the contents of mod/.

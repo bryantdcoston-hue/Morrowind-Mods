@@ -8,7 +8,7 @@ local ui = require('openmw.ui')
 
 local EFFECT_ID = 'bdc_identify_magic'
 local SPELL_ID = 'bdc_identify_magic_spell'
-local PREFIX = '[Identify Magic 0.1.0] '
+local PREFIX = '[Identify Magic 0.1.1] '
 local CHECK_INTERVAL = 0.2 -- Simulation seconds; avoids querying every frame.
 
 local elapsed = 0
