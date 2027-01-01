@@ -9,3 +9,5 @@ Run per-mod checks from the mod development root, for example:
     luajit tests/smoke.lua
 
 The per-mod validator applies a documented Cod3x annotation correction to a temporary copy and proves the plugin is active. Don't put development tools in an install archive. Share tooling between mods only when it is genuinely needed.
+
+See [Local validation and review worker](local-worker.md) for the optional Windows workflow, approval rules, recovery steps and test history.
