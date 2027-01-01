@@ -24,6 +24,16 @@ Use the separately provisioned local worker directory in the restricted Windows 
 
 The local panel can display and cancel work. Pause and stop allow the active task to finish. Halt requests cancellation of the active task and blocks restart. After checking the results offline, reset leaves the worker paused. Resume before starting another reviewed batch.
 
+## Phase 4 batch reports
+
+The local batch coordinator makes one summary for selected assignments. It can run without another prompt between those jobs while the restricted host remains available. Use validation alone for repeatable checks. Reserve model review for a specific question that needs judgment.
+
+1. Queue the work using the commands above. Run `python -B batch.py preview 7 8` with the actual IDs. Check every input and the queue order. A review uses the evidence supplied at preview time. To review newly generated results, finish validation and verify the evidence before preparing the next assignment.
+2. Use `python -B batch.py run 7 8 --approve FINGERPRINT` with the exact preview fingerprint. It covers the selected tickets and the local inventory file. A changed selection requires a fresh preview. No blanket queue approvals.
+3. Read the Markdown summary in `worker-state/reports`. Run `python -B batch.py report 7 8` to recheck stored evidence without inference or rerunning the game. Keep local reports out of Git.
+
+A validation checks the LuaLS version, the expected errors in both negative controls, both positive controls, the two project scripts and the LuaJIT mock output. A failed assignment pauses dispatch. Missing or inconsistent evidence requires inspection. Reports omit raw prompts and model text. No batch approves a build or runs game tests.
+
 ## Checkpoints
 
 | Stage | Evidence and decisions |
@@ -33,8 +43,9 @@ The local panel can display and cancel work. Pause and stop allow the active tas
 | Queue and recovery | SQLite retained jobs across restarts. An interrupted session showed why a completed assignment must never be replayed automatically. |
 | Resource limits | Added single-worker locking, process-tree cleanup, deadlines, a 20-job cap, disk checks, AC and GPU checks for inference, game detection and cancellation. |
 | Restricted batches, January 1, 2027 | 35 automated checks passed, including 1,000 simulated dispatches across 100 queue reopenings. A separate 196-second run completed six validations and three reviews. An extra unapproved job stayed queued until cancelled. All three reviews retained the runtime hold. |
+| Phase 4, January 1, 2027 | 44 tests passed. One 65-second live batch completed a validation and a separate Qwen review of prior evidence. The 1,448-file inventory now includes the batch coordinator. Both game checks remain open. |
 
-The Windows checkpoint used commit `49aa60e7e012f39aab8bb381033a0ef8e9ba8fbe` and a local inventory of 1,447 files. Review changes before deliberately updating a baseline, even for a documentation-only commit. Do not automatically trust a new checkout.
+The Phase 3.5B Windows checkpoint used commit `49aa60e7e012f39aab8bb381033a0ef8e9ba8fbe` and a local inventory of 1,447 files. Review changes before deliberately updating a baseline, even for a documentation-only commit. Do not automatically trust a new checkout.
 
 ## Limits
 
