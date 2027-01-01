@@ -1,0 +1,3 @@
+# Identify Magic - registration smoke test
+LOAD: scripts/identify_magic/load.lua
+PLAYER: scripts/identify_magic/player.lua
