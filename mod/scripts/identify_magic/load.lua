@@ -1,3 +1,5 @@
+---@omw-context load
+
 -- Load context: define game records before the main menu.
 local content = require('openmw.content')
 

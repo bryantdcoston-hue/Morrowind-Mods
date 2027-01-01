@@ -1,3 +1,5 @@
+---@omw-context player
+
 -- Player context: observe the custom effect. No crosshair work in this test.
 local core = require('openmw.core')
 local self = require('openmw.self')
@@ -28,7 +30,8 @@ local function verifyRecords()
         PREFIX .. 'Spellmaking or enchanting flag missing')
     assert(not effect.harmful and effect.unreflectable,
         PREFIX .. 'Wrong harmful or reflection flag')
-    assert(spell.effects[1].id == EFFECT_ID,
+    local firstEffect = assert(spell.effects[1], PREFIX .. 'Test spell has no effects')
+    assert(firstEffect.id == EFFECT_ID,
         PREFIX .. 'Test spell does not reference our effect')
 
     print(PREFIX .. 'Runtime records verified')

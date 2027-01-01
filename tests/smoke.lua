@@ -73,5 +73,13 @@ magnitude = 30
 handlers.onLoad()
 handlers.onUpdate(0.2)
 assert(#messages == 3 and messages[3]:match('30%.0'))
+-- Missing spell effects must produce the intended diagnostic, not an
+-- incidental attempt to index nil. Protected calls belong in this test only.
+local originalEffects = spell.effects
+spell.effects = {}
+handlers.onLoad()
+local ok, err = pcall(handlers.onUpdate, 0.2)
+assert(not ok and tostring(err):match('Test spell has no effects'))
+spell.effects = originalEffects
 print = oldPrint
-print('PASS: registration fields, player polling, activation, expiration, reload')
+print('PASS: registration fields, player polling, activation, expiration, reload, missing effect diagnostic')

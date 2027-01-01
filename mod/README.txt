@@ -1,7 +1,7 @@
 # Identify Magic — 0.1.0 (registration smoke test)
 
 Target: Morrowind GOTY, OpenMW 0.52.0, NEMAS 5.2 / MO2.
-This is a development test build, not a gameplay release.
+This is an unvalidated source checkpoint. Do not install before the Cod3x gate passes.
 
 ## Scope
 
